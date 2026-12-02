@@ -28,9 +28,20 @@
 <p>Independent visitor information. Please verify current timings, seva rates and facilities with the temple administration.</p>
 <p><strong>Explore</strong><br><a href="about.html">About Kaleshwaram</a> · <a href="visit.html">Visit in Temple</a> · <a href="temple-timings.html">Temple Timings</a></p>
 <p><strong>Information</strong><br><a href="pooja-seva.html">Pooja &amp; Seva</a> · <a href="gallery.html">Gallery</a> · <a href="videos.html">Videos</a> · <a href="contact.html">Contact</a></p>
-<!-- VISITOR COUNTER: paste your existing counter code here -->
+<p>Today Visitors: <strong data-v="today">—</strong> · Total Visitors: <strong data-v="total">434</strong></p>
 <p>Thank you for visiting Kaleshwaram.</p>
 <p>© 2026 Kaleshwaram.co.in · Legacy page URLs are redirected where mapped.</p>
 </div></footer>
+<script>
+(function(){
+var BASE=434,U="https://kaleshwaram.goatcounter.com/counter/TOTAL.json";
+function show(k,n){document.querySelectorAll('[data-v="'+k+'"]').forEach(function(e){e.textContent=n.toLocaleString("en-IN")})}
+function get(q,k,add){fetch(U+q).then(function(r){if(r.status===404)return{count:"0"};if(!r.ok)throw 0;return r.json()}).then(function(d){show(k,add+Number(String(d.count).replace(/\D/g,"")))}).catch(function(){})}
+var d=new Date(),p=function(n){return("0"+n).slice(-2)};
+get("","total",BASE);
+get("?start="+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()),"today",0);
+})();
+</script>
+<script data-goatcounter="https://kaleshwaram.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
